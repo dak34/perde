@@ -1,0 +1,508 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Perde</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: tek sütun. Üstte saçak, ortada gerçek perdeli sahne ve altında kademe listesi, sonra kurallar ve paylaşım */
+:root {
+  --bg: #EFEBF3;
+  --surface: #FFFFFF;
+  --fg: #1E1A2B;
+  --muted: #655D75;
+  --line: #D9D2E3;
+  --soft: #E6DFF0;
+  --accent: #B3263E;
+  --accent-fg: #FFFFFF;
+  --chip-a: #5B4B8A;
+  --chip-b: #0F7C86;
+  --ok: #2E7D5B;
+  /* sahne her iki temada da ışıklı ve koyu kalır */
+  --stage-bg: #241A33;
+  --stage-fg: #F3EEFA;
+  --curtain: #A3203A;
+  --curtain-dark: #5E0F21;
+  --trim: #C9A24B;
+  --font-display: 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15111E;
+    --surface: #1F1A2C;
+    --fg: #EDE8F5;
+    --muted: #A59DB6;
+    --line: #342D45;
+    --soft: #2A2338;
+    --accent: #E2536B;
+    --accent-fg: #1A0F14;
+    --chip-a: #A898DB;
+    --chip-b: #5CC6CF;
+    --ok: #5CC59A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15111E;
+  --surface: #1F1A2C;
+  --fg: #EDE8F5;
+  --muted: #A59DB6;
+  --line: #342D45;
+  --soft: #2A2338;
+  --accent: #E2536B;
+  --accent-fg: #1A0F14;
+  --chip-a: #A898DB;
+  --chip-b: #5CC6CF;
+  --ok: #5CC59A;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 56px;
+}
+.wrap { max-width: 760px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+.top-valance {
+  height: 16px;
+  background: repeating-linear-gradient(90deg, var(--curtain-dark) 0, var(--curtain) 10px, var(--curtain-dark) 20px);
+  border-bottom: 3px solid var(--trim);
+  border-radius: 0 0 10px 10px;
+}
+
+.hero { padding-block: 48px 36px; display: flex; flex-direction: column; gap: 20px; }
+.hero h1 { font-size: clamp(4rem, 19vw, 7.5rem); font-weight: 800; letter-spacing: -0.04em; }
+.hero .tag { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 5vw, 2rem); line-height: 1.15; }
+.hero .lede { color: var(--muted); max-width: 54ch; font-size: 1.05rem; }
+.badge {
+  align-self: flex-start;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 4px 12px;
+}
+
+h2 { font-size: clamp(1.6rem, 5vw, 2.1rem); font-weight: 800; letter-spacing: -0.02em; }
+.section { padding-block: 40px 8px; display: flex; flex-direction: column; gap: 18px; }
+.section > .sub { color: var(--muted); max-width: 58ch; }
+
+/* demo */
+.demo { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.people { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; }
+.person { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; flex: none; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; color: #fff; }
+.avatar.a { background: var(--chip-a); }
+.avatar.b { background: var(--chip-b); }
+.person b { display: block; line-height: 1.2; }
+.chip { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); }
+
+.stage-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 0.88rem; color: var(--muted); }
+.stage-head strong { color: var(--fg); font-family: var(--font-display); font-size: 1.05rem; }
+
+/* sahne ve perde */
+.stage {
+  --open: 0;
+  --blur: 22;
+  position: relative;
+  height: clamp(270px, 64vw, 390px);
+  overflow: hidden;
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 50% 28%, #5A4378 0%, var(--stage-bg) 62%, #130D1C 100%);
+  isolation: isolate;
+}
+.floor { position: absolute; left: 0; right: 0; bottom: 0; height: 16%; background: linear-gradient(#3A2A4D, #150E1E); z-index: 0; }
+.figure {
+  position: absolute; left: 50%; bottom: 12%; width: 128px; margin-left: -64px; z-index: 0;
+  filter: blur(calc(var(--blur) * 1px));
+  transition: filter 1.6s ease;
+}
+.figure svg { display: block; width: 100%; height: auto; fill: #D9CCEB; }
+.handles {
+  position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1;
+  display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: center;
+  opacity: 0; transition: opacity 0.9s ease 1.1s;
+}
+.stage.final .handles { opacity: 1; }
+.handles span { background: rgba(255,255,255,0.14); color: var(--stage-fg); border-radius: 999px; padding: 4px 12px; font-size: 0.85rem; font-weight: 700; backdrop-filter: blur(2px); }
+
+.panel {
+  position: absolute; top: 0; bottom: 0; width: 50%; z-index: 2;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0.38), rgba(0,0,0,0) 20%, rgba(0,0,0,0) 80%, rgba(0,0,0,0.38)),
+    repeating-linear-gradient(90deg, var(--curtain-dark) 0, var(--curtain) 9px, var(--curtain-dark) 18px);
+  transition: transform 1.6s cubic-bezier(0.65, 0, 0.3, 1);
+  will-change: transform;
+}
+.panel.l { left: 0; transform-origin: left center; transform: scaleX(calc(1 - var(--open) * 0.9)); }
+.panel.r { right: 0; transform-origin: right center; transform: scaleX(calc(1 - var(--open) * 0.9)); }
+.valance {
+  position: absolute; top: 0; left: 0; right: 0; height: 34px; z-index: 3;
+  background: repeating-linear-gradient(90deg, var(--curtain-dark) 0, var(--curtain) 12px, var(--curtain-dark) 24px);
+  border-bottom: 4px solid var(--trim);
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 8px 14px rgba(0,0,0,0.45);
+}
+.plate {
+  position: absolute; left: 50%; top: 50%; z-index: 4; transform: translate(-50%, -50%);
+  background: rgba(20,12,28,0.72); color: var(--stage-fg); border: 1px solid var(--trim);
+  border-radius: 999px; padding: 6px 16px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+  transition: opacity 0.6s ease;
+}
+.stage.started .plate { opacity: 0; pointer-events: none; }
+
+/* kontrol */
+.status { display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.st { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.st.on { color: var(--ok); }
+.note { font-size: 0.88rem; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+button, .btn {
+  font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block;
+  border-radius: 12px; padding: 12px 20px; border: 1px solid transparent;
+}
+.primary { background: var(--accent); color: var(--accent-fg); }
+.primary:disabled { opacity: 0.55; cursor: default; }
+.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+button:focus-visible, .btn:focus-visible { outline: 3px solid var(--chip-a); outline-offset: 2px; }
+
+/* kademe listesi */
+.feed { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.feed > li { border-top: 1px solid var(--line); padding-block: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.feed > li:last-child { border-bottom: 1px solid var(--line); }
+.feed .hd { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.feed .hd b { font-family: var(--font-display); font-size: 1.1rem; }
+.pill { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; border: 1px solid var(--line); color: var(--muted); }
+.pill.open { color: var(--ok); border-color: var(--ok); }
+.pill.next { color: var(--accent); border-color: var(--accent); }
+.feed li.locked .hd b { color: var(--muted); font-weight: 700; }
+.feed .desc { color: var(--muted); font-size: 0.92rem; }
+
+.msg { max-width: 84%; display: flex; flex-direction: column; gap: 2px; }
+.msg.a { align-self: flex-start; }
+.msg.b { align-self: flex-end; align-items: flex-end; }
+.msg .who { font-size: 0.72rem; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+.msg p, .voice { padding: 9px 14px; border-radius: 16px; overflow-wrap: anywhere; }
+.msg.a p { background: var(--soft); border-bottom-left-radius: 4px; }
+.msg.b p, .voice { background: color-mix(in srgb, var(--chip-b) 20%, var(--surface)); }
+.msg.b p { border-bottom-right-radius: 4px; }
+.chatbox { display: flex; flex-direction: column; gap: 8px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { background: var(--soft); border-radius: 999px; padding: 4px 12px; font-size: 0.9rem; }
+.voice { display: flex; align-items: center; gap: 3px; height: 46px; border-bottom-right-radius: 4px; }
+.voice i { display: block; width: 3px; border-radius: 2px; background: var(--chip-b); }
+.voice .dur { margin-left: 8px; font-size: 0.8rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.fx { display: flex; flex-wrap: wrap; gap: 8px; }
+.fx button { padding: 6px 16px; font-size: 0.9rem; }
+.fx button[aria-pressed="true"] { background: var(--soft); border-color: var(--accent); }
+.tags.common span { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); border: 1px solid var(--accent); font-weight: 700; }
+.tlabel { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); margin-top: 4px; }
+.timer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.timer span { font-size: 0.88rem; color: var(--muted); }
+.timer b { font-family: var(--font-display); font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.timer.done b { color: var(--accent); }
+.tbar { grid-column: 1 / -1; height: 6px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+.tbar i { display: block; height: 100%; width: 100%; background: var(--accent); border-radius: 999px; transition: width 0.3s linear; }
+.qa { display: flex; flex-direction: column; gap: 6px; }
+.qa .q { font-weight: 700; }
+.qa p span { font-weight: 700; color: var(--muted); font-size: 0.82rem; }
+.handle { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 12px 14px; border-radius: 12px; background: var(--soft); }
+.handle span { color: var(--muted); font-size: 0.85rem; }
+.handle b { font-family: var(--font-display); font-size: 1.1rem; overflow-wrap: anywhere; }
+
+/* adımlar */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px 16px; counter-reset: s; }
+.steps li { counter-increment: s; border-top: 3px solid var(--accent); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.steps li::before { content: counter(s); font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; color: var(--accent); line-height: 1; }
+.steps b { font-family: var(--font-display); font-size: 1.15rem; }
+.steps span { color: var(--muted); font-size: 0.93rem; }
+
+.rules { display: flex; flex-direction: column; }
+.rules > div { padding-block: 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.rules > div:last-child { border-bottom: 1px solid var(--line); }
+.rules b { font-family: var(--font-display); font-size: 1.15rem; }
+.rules span { color: var(--muted); max-width: 60ch; }
+
+.share { margin-top: 40px; padding: 28px 20px; border-radius: 18px; background: var(--soft); display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.share h2 { font-size: clamp(1.5rem, 5vw, 1.9rem); }
+.foot { margin-top: 28px; color: var(--muted); font-size: 0.82rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, .figure, .handles, .plate, .tbar i { transition: none; }
+}
+</style>
+
+<div class="wrap">
+  <div class="top-valance" aria-hidden="true"></div>
+
+  <header class="hero">
+    <span class="badge">Konsept</span>
+    <h1>Perde</h1>
+    <p class="tag">Önce sohbet. Yüz sonra.</p>
+    <p class="lede">Kadın mı erkek mi belli, kim olduğun belli değil. Fotoğraf ve gerçek isim yok. Tanışma altı kademede ilerler. Her kademede en fazla 1 dakika sohbet edersiniz, sonra perde biraz daha açılır, ama yalnızca ikiniz de isterseniz.</p>
+  </header>
+
+  <section class="section" aria-labelledby="deneme">
+    <h2 id="deneme">Perdeyi kendin aç</h2>
+    <p class="sub">Her kademede en fazla 1 dakika sohbet süresi var. İkiniz de konuşmak istemezseniz süreyi birlikte bitirebilirsiniz: biri önerir, diğeri onaylayınca perde açılır. İsimler ve hesaplar kurgudur.</p>
+
+    <div class="demo">
+      <div class="people">
+        <div class="person"><span class="avatar a" aria-hidden="true">G</span><div><b>Gece Kuşu</b><span class="chip">KADIN</span></div></div>
+        <div class="person"><span class="avatar b" aria-hidden="true">M</span><div><b>Mavi Fener</b><span class="chip">ERKEK</span></div></div>
+      </div>
+
+      <div class="stage-head"><span id="stageNo">Kademe 1 / 6</span><strong id="stageName">Yazışma</strong></div>
+
+      <div class="stage" id="stage" role="img" aria-label="Sahne perdesi. Her kademede perde iki yana biraz daha toplanır.">
+        <div class="floor"></div>
+        <div class="figure" aria-hidden="true">
+          <svg viewBox="0 0 100 120"><circle cx="50" cy="32" r="22"/><path d="M8 120 C8 82 28 68 50 68 C72 68 92 82 92 120 Z"/></svg>
+        </div>
+        <div class="handles"><span>@gecekusu.ornek</span><span>@mavifener.ornek</span></div>
+        <div class="panel l"></div>
+        <div class="panel r"></div>
+        <div class="valance"></div>
+        <div class="plate">Perde kapalı</div>
+      </div>
+
+      <div class="timer" id="timer"><span id="tLabel">Bu kademede kalan sohbet süresi</span><b id="tTime">1:00</b><div class="tbar" aria-hidden="true"><i id="tFill"></i></div></div>
+
+      <div class="status" id="status" aria-live="polite"></div>
+      <div class="actions" id="actions"></div>
+
+      <ol class="feed" id="feed"></ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="akis">
+    <h2 id="akis">Altı kademe</h2>
+    <ol class="steps">
+      <li><b>Yazışma</b><span>Yalnızca takma ad, cinsiyet ve mesajlar.</span></li>
+      <li><b>İlgi alanları</b><span>Ortak ilgi alanlarınız ve geri kalanlar açılır.</span></li>
+      <li><b>Ses kaydı</b><span>En fazla 7 saniyelik kayıt, değiştirilmiş sesle paylaşılır.</span></li>
+      <li><b>Günün sorusu</b><span>Aynı soruya verilen cevaplar açılır.</span></li>
+      <li><b>Bulanık siluet</b><span>Fotoğraf yerine bulanık bir siluet belirir.</span></li>
+      <li><b>Instagram</b><span>İkiniz de onaylarsanız hesaplar aynı anda açılır.</span></li>
+    </ol>
+  </section>
+
+  <section class="section" aria-labelledby="kurallar">
+    <h2 id="kurallar">Baştan konan kurallar</h2>
+    <div class="rules">
+      <div><b>Her kademe karşılıklı onayla açılır</b><span>Biri hayır derse perde olduğu yerde kalır. Hayır diyen kişiye bir şey sorulmaz.</span></div>
+      <div><b>Her kademede en fazla 1 dakika</b><span>Her kademeden sonra sohbet süresi en fazla 1 dakikadır. İkiniz de konuşmak istemezseniz süreyi birlikte bitirip sıradaki kademeye geçebilirsiniz.</span></div>
+      <div><b>Geri dönüş yok, bunu önceden söyleriz</b><span>Hesaplar açıldıktan sonra anonimlik biter. Onay ekranında bu açıkça yazar.</span></div>
+      <div><b>Engelle ve şikayet et</b><span>Rahatsız eden biriyle sonraki kademeler hiç açılmaz.</span></div>
+      <div><b>Gerçek sesin hiç paylaşılmaz</b><span>Ses kaydı en fazla 7 saniye sürer ve gönderilmeden önce değiştirilir. Karşı taraf yalnızca değiştirilmiş sesi duyar.</span></div>
+      <div><b>Gerçek kişi doğrulaması</b><span>Telefon doğrulaması istenir, ama numaran kimseye gösterilmez.</span></div>
+    </div>
+  </section>
+
+  <section class="share" aria-labelledby="paylas">
+    <h2 id="paylas">Fikir hoşuna gittiyse</h2>
+    <p>Perde henüz bir uygulama değil. Bir fikir. X'te paylaşıp ne düşündüklerini görebilirsin.</p>
+    <a class="btn primary" href="https://twitter.com/intent/tweet?text=Perde%3A%20%C3%B6nce%20sohbet%2C%20y%C3%BCz%20sonra.%20Kad%C4%B1n%20m%C4%B1%20erkek%20mi%20belli%2C%20kim%20oldu%C4%9Fun%20belli%20de%C4%9Fil.%20Alt%C4%B1%20kademede%20a%C3%A7%C4%B1lan%20bir%20perde%2C%20her%20kademe%20kar%C5%9F%C4%B1l%C4%B1kl%C4%B1%20onayla." target="_blank" rel="noopener noreferrer">X'te paylaş</a>
+  </section>
+
+  <p class="foot">Konsept sayfası. Gösterilen kişiler, mesajlar ve hesaplar örnektir.</p>
+</div>
+
+<script>
+(function () {
+  var N = 6;
+  var levels = [0, 0.2, 0.38, 0.56, 0.74, 1];
+  var blurs = [22, 18, 14, 10, 6, 0];
+  var fxNames = ["Derin", "İnce", "Robot"];
+  var barSets = [
+    [10, 16, 24, 18, 28, 22, 14, 26, 20, 30, 16, 22, 12, 18, 24, 14],
+    [6, 22, 10, 28, 8, 24, 12, 30, 6, 26, 10, 22, 8, 28, 12, 20],
+    [18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18]
+  ];
+  var fx = 0;
+  var LIMIT = 60, left = LIMIT, expired = false, skipMode = false, tick = null;
+  var state = 0, pending = false, me = false, other = false, note = "", timers = [];
+
+  function $(id) { return document.getElementById(id); }
+  function bubble(side, who, text) {
+    return '<div class="msg ' + side + '"><span class="who">' + who + '</span><p>' + text + '</p></div>';
+  }
+  function voice() {
+    var b = barSets[fx].map(function (h) { return '<i style="height:' + h + 'px"></i>'; }).join("");
+    return '<div class="voice" role="img" aria-label="Örnek değiştirilmiş ses kaydı, 7 saniye">' + b + '<span class="dur">0:07</span></div>';
+  }
+
+  var stages = [
+    { name: "Yazışma", desc: "Yalnızca takma ad, cinsiyet ve mesajlar görünür.",
+      body: function () {
+        return '<div class="chatbox">' +
+          bubble("a", "Gece Kuşu", "Selam, günün nasıl geçti?") +
+          bubble("b", "Mavi Fener", "İyi sayılır, bugün sahilde yürüdüm. Sen?") +
+          bubble("a", "Gece Kuşu", "Ben de kitapçıda iki saat kaybolmuşum.") + '</div>';
+      } },
+    { name: "İlgi alanları", desc: "Ortak ilgi alanlarınız ve geri kalanlar açılır.",
+      body: function () {
+        var A = ["Kitap", "Sahil yürüyüşü", "Filtre kahve", "Eski filmler", "Plak dinlemek", "Seramik", "Yoga", "Gece yürüyüşü", "Kedi", "Fotoğraf", "Pilates", "Yeni mekan keşfetmek", "Dizi maratonu", "Yemek denemek", "Vintage dükkanlar", "Yıldız izlemek"];
+        var B = ["Sahil yürüyüşü", "Filtre kahve", "Eski filmler", "Kitap", "Bisiklet", "Gitar", "Basketbol", "Kamp", "Köpek", "Fotoğraf", "Satranç", "Kutu oyunları", "Yemek yapmak", "Müze gezmek", "Konser", "Yeni mekan keşfetmek"];
+        var common = A.filter(function (x) { return B.indexOf(x) !== -1; });
+        var onlyA = A.filter(function (x) { return common.indexOf(x) === -1; });
+        var onlyB = B.filter(function (x) { return common.indexOf(x) === -1; });
+        function tags(list, cls) {
+          return '<div class="tags ' + (cls || "") + '">' + list.map(function (t) { return "<span>" + t + "</span>"; }).join("") + "</div>";
+        }
+        return '<p class="note"><b>' + common.length + ' ortak ilgi alanınız var.</b></p>' + tags(common, "common") +
+          '<p class="tlabel">GECE KUŞU</p>' + tags(onlyA) +
+          '<p class="tlabel">MAVİ FENER</p>' + tags(onlyB);
+      } },
+    { name: "Ses kaydı", desc: "En fazla 7 saniyelik, değiştirilmiş bir ses kaydı paylaşılır.",
+      body: function () {
+        var chips = fxNames.map(function (n, i) {
+          return '<button class="ghost" data-fx="' + i + '" aria-pressed="' + (i === fx) + '">' + n + '</button>';
+        }).join("");
+        return '<p class="note">Gerçek sesin kimseye ulaşmaz. Kayıt en fazla 7 saniye sürer ve gönderilmeden önce değişir. Karşı taraf yalnızca değiştirilmiş sesi duyar.</p>' +
+          voice() +
+          '<div class="fx" role="group" aria-label="Ses efekti">' + chips + '</div>' +
+          '<p class="note">Örnek gösterim. Efekti seçince ses dalgasının şekli değişir.</p>';
+      } },
+    { name: "Günün sorusu", desc: "Aynı soruya verdiğiniz cevaplar açılır.",
+      body: function () {
+        return '<div class="qa"><p class="q">Hayatındaki en saçma korku ne?</p>' +
+          '<p><span>Gece Kuşu</span><br>Martıların simit kapması. Beni bir kez kovaladı.</p>' +
+          '<p><span>Mavi Fener</span><br>Asansörde yanlış katta kalmak.</p></div>';
+      } },
+    { name: "Bulanık siluet", desc: "Fotoğraf yok. Yerine bulanık bir siluet görünür.",
+      body: function () { return '<p>Sahnedeki siluet biraz belirginleşti. Yüz ya da fotoğraf yok, yalnızca bir duruş var.</p>'; } },
+    { name: "Instagram", desc: "İkiniz de onaylarsanız hesaplar aynı anda açılır. Bu adımdan sonra anonimlik biter.",
+      body: function () {
+        return '<div class="handle"><span>Gece Kuşu · örnek hesap</span><b>@gecekusu.ornek</b></div>' +
+          '<div class="handle"><span>Mavi Fener · örnek hesap</span><b>@mavifener.ornek</b></div>' +
+          '<p class="note">Kapalı hesap varsa takip isteği göndermek gerekir.</p>';
+      } }
+  ];
+
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+  function fmt(s) { var m = Math.floor(s / 60), r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
+  function paintTimer() {
+    var box = $("timer");
+    if (state >= N - 1) { box.hidden = true; return; }
+    box.hidden = false;
+    $("tTime").textContent = fmt(Math.max(0, Math.ceil(left)));
+    $("tFill").style.width = (left / LIMIT * 100) + "%";
+    $("tLabel").textContent = expired ? (skipMode ? "Süre ortak kararla bitti" : "Süre doldu") : "Bu kademede kalan sohbet süresi";
+    box.classList.toggle("done", expired);
+  }
+  function startTimer() {
+    clearInterval(tick);
+    expired = false; skipMode = false; left = LIMIT;
+    var end = Date.now() + LIMIT * 1000;
+    paintTimer();
+    tick = setInterval(function () {
+      left = Math.max(0, (end - Date.now()) / 1000);
+      if (left <= 0) { expired = true; clearInterval(tick); render(); return; }
+      paintTimer();
+    }, 250);
+  }
+
+  function render() {
+    var stage = $("stage");
+    stage.style.setProperty("--open", String(levels[state]));
+    stage.style.setProperty("--blur", String(blurs[state]));
+    stage.classList.toggle("started", state > 0);
+    stage.classList.toggle("final", state === N - 1);
+    $("stageNo").textContent = "Kademe " + (state + 1) + " / " + N;
+    $("stageName").textContent = stages[state].name;
+    paintTimer();
+
+    var feed = "";
+    for (var i = 0; i < N; i++) {
+      var s = stages[i];
+      if (i <= state) {
+        feed += '<li><div class="hd"><b>' + s.name + '</b><span class="pill open">Açık</span></div>' + s.body() + '</li>';
+      } else if (i === state + 1) {
+        feed += '<li class="locked"><div class="hd"><b>' + s.name + '</b><span class="pill next">Sıradaki</span></div><p class="desc">' + s.desc + '</p></li>';
+      } else {
+        feed += '<li class="locked"><div class="hd"><b>' + s.name + '</b><span class="pill">Kilitli</span></div></li>';
+      }
+    }
+    $("feed").innerHTML = feed;
+
+    var status = "";
+    if (pending) {
+      var yes = skipMode ? "Süreyi bitirmek istiyor" : "Hazır";
+      status = '<div class="row"><span>Sen</span><span class="st on">' + yes + '</span></div>' +
+        '<div class="row"><span>Mavi Fener</span><span class="st ' + (other ? "on" : "") + '">' + (other ? yes : "Bekleniyor…") + '</span></div>';
+    } else if (note) {
+      status = '<p class="note">' + note + '</p>';
+    } else if (state === N - 2) {
+      var tip2 = expired ? "Süre doldu. " : "Süre bitene kadar yazışabilirsiniz. İkiniz de isterseniz süreyi birlikte bitirebilirsiniz. ";
+      status = '<p class="note">' + tip2 + 'Sıradaki adım hesapları açar ve anonimliği bitirir. İkiniz de onaylamadan hiçbir hesap görünmez.</p>';
+    } else if (state < N - 1) {
+      var tip = expired ? "Bu kademenin 1 dakikası doldu. " : "Süre bitene kadar yazışabilirsiniz. İkiniz de süreyi bitirmek isterseniz kademe hemen geçer. ";
+      status = '<p class="note">' + tip + 'Sıradaki kademe: <b>' + stages[state + 1].name + '</b>. Karşı taraf da hazırsa perde biraz daha açılır.</p>';
+    } else {
+      status = '<p class="note">Perde tamamen açıldı. Altı kademe bitti.</p>';
+    }
+    $("status").innerHTML = status;
+
+    var actions = "";
+    if (state < N - 1) {
+      var label = state === N - 2 ? "Instagram paylaşmayı öner" : "Sıradaki kademeyi öner";
+      if (!expired) label = state === N - 2 ? "Süreyi birlikte bitir ve Instagram'ı öner" : "Süreyi birlikte bitir";
+      actions = '<button class="primary" data-a="next"' + (pending ? " disabled" : "") + '>' + label + '</button>';
+      if (state === N - 2 && !pending) actions += '<button class="ghost" data-a="decline">Şimdilik hayır</button>';
+    } else {
+      actions = '<button class="ghost" data-a="reset">Baştan dene</button>';
+    }
+    $("actions").innerHTML = actions;
+  }
+
+  $("actions").addEventListener("click", function (e) {
+    var a = e.target && e.target.getAttribute("data-a");
+    if (!a) return;
+    note = "";
+    if (a === "next") {
+      pending = true; other = false; skipMode = !expired;
+      render();
+      timers.push(setTimeout(function () {
+        other = true;
+        if (skipMode) { clearInterval(tick); expired = true; left = 0; }
+        render();
+      }, 1200));
+      timers.push(setTimeout(function () {
+        pending = false; state = Math.min(N - 1, state + 1);
+        if (state < N - 1) startTimer(); else clearInterval(tick);
+        render();
+      }, 1900));
+      return;
+    }
+    if (a === "decline") {
+      note = "Hesabın gizli kaldı. Perde olduğu yerde duruyor, istediğin zaman tekrar önerebilirsin.";
+    }
+    if (a === "reset") {
+      clearTimers();
+      pending = false; other = false; state = 0; startTimer();
+    }
+    render();
+  });
+
+  $("feed").addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest("[data-fx]") : null;
+    if (!t) return;
+    fx = Number(t.getAttribute("data-fx"));
+    render();
+  });
+
+  startTimer();
+  render();
+})();
+</script>
+
+</body></html>
